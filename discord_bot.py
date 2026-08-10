@@ -20,7 +20,11 @@ try:
     import discord
     from discord.ext import commands, tasks
     HAS_DISCORD_PY = True
-except ImportError:
+except ImportError as e:
+    # デバッグ用：本来の失敗理由をログに出してから同じ挙動にする
+    print(f"⚠️ discord.py の import に失敗しました: {e!r}")
+    import traceback
+    traceback.print_exc()
     HAS_DISCORD_PY = False
 
 TARGET_CHANNEL_ID = 1536238803684171839
