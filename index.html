@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skill Collector Bot | インテリジェント・スキル収集＆ダッシュボード</title>
+  <meta name="description" content="AI Agent, LLMプロンプト, エンジニアリングスキルを自動抽出・構造化・集約管理するSkill Collector Bot Web App">
+  <!-- Google Fonts & Lucide Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Navbar Header -->
+    <header class="navbar">
+      <div class="logo-area">
+        <div class="logo-icon">⚡</div>
+        <div>
+          <span class="brand-title">Skill Collector Bot</span>
+          <span class="badge-version">v2.5 AI Agent</span>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button id="export-all-btn" class="btn btn-secondary">
+          <i data-lucide="download"></i> 全エクスポート (.JSON)
+        </button>
+        <button id="add-sample-btn" class="btn btn-secondary">
+          <i data-lucide="sparkles"></i> スキルサンプル生成
+        </button>
+      </div>
+    </header>
+
+    <!-- Dashboard Main Layout -->
+    <div class="dashboard-layout">
+      <!-- Left Sidebar: Bot Assistant & Quick Collector -->
+      <aside class="sidebar">
+        <!-- Bot Chat Assistant Panel -->
+        <div class="panel-card chat-window">
+          <div class="panel-header">
+            <h2 class="panel-title"><i data-lucide="bot"></i> Collector <span>Bot Assistant</span></h2>
+            <span class="badge-version" style="background:rgba(0,230,118,0.15); color:#00e676; border-color:rgba(0,230,118,0.3);">Online</span>
+          </div>
+
+          <div class="chat-messages" id="chat-messages">
+            <!-- Messages inserted dynamically -->
+          </div>
+
+          <form id="chat-form" class="chat-input-row">
+            <input type="text" id="chat-input" class="input-styled" placeholder="ボットに質問またはコードを貼り付け..." autocomplete="off">
+            <button type="submit" class="btn btn-primary btn-icon"><i data-lucide="send"></i></button>
+          </form>
+        </div>
+
+        <!-- Quick Extract & Collector Form Panel -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <h2 class="panel-title"><i data-lucide="plus-circle"></i> テキスト・コードから<span>自動収集</span></h2>
+          </div>
+          <form id="extract-form" class="quick-add-form">
+            <textarea id="extract-input" class="textarea-styled" placeholder="ここにプロンプト、コードスニペット、あるいはドキュメントを貼り付けると自動抽出します..."></textarea>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              <i data-lucide="cpu"></i> スキルを解析・収集する
+            </button>
+          </form>
+        </div>
+      </aside>
+
+      <!-- Right Main Content: Skill Library Gallery -->
+      <main class="main-content">
+        <!-- Controls & Filter Bar -->
+        <div class="controls-bar">
+          <div class="search-box">
+            <i data-lucide="search" class="search-icon"></i>
+            <input type="text" id="search-input" class="input-styled" placeholder="スキル名、タグ、キー単語でリアルタイム検索...">
+          </div>
+
+          <div class="filter-group" id="category-chips">
+            <button class="chip active" data-category="All">すべて</button>
+            <button class="chip" data-category="AI / LLM">AI / LLM</button>
+            <button class="chip" data-category="DevOps">DevOps</button>
+            <button class="chip" data-category="Frontend">Frontend</button>
+            <button class="chip" data-category="Backend">Backend</button>
+            <button class="chip" data-category="Favorites">⭐ お気に入り</button>
+          </div>
+        </div>
+
+        <!-- Skills Grid Container -->
+        <div class="skills-grid" id="skills-grid">
+          <!-- Skill Cards rendered dynamically -->
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Detail & Export Modal -->
+  <div class="modal-overlay" id="skill-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <span class="category-tag" id="modal-category">Category</span>
+          <h2 class="skill-title" id="modal-title" style="font-size:1.4rem; margin-top:0.4rem;">Skill Title</h2>
+        </div>
+        <button class="close-btn" id="modal-close">&times;</button>
+      </div>
+
+      <div>
+        <h4 style="color:var(--text-secondary); font-size:0.85rem; margin-bottom:0.4rem;">概要</h4>
+        <p id="modal-description" style="font-size:0.95rem; line-height:1.6;"></p>
+      </div>
+
+      <div>
+        <h4 style="color:var(--text-secondary); font-size:0.85rem; margin-bottom:0.4rem;">コードスニペット / 定義構文</h4>
+        <pre class="code-box" id="modal-code"></pre>
+      </div>
+
+      <div>
+        <h4 style="color:var(--text-secondary); font-size:0.85rem; margin-bottom:0.4rem;">使用手順・インストラクション</h4>
+        <p id="modal-instructions" style="font-size:0.88rem; white-space:pre-wrap; color:var(--text-secondary);"></p>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border-color); padding-top:1rem; margin-top:0.5rem;">
+        <span id="modal-level" style="font-size:0.8rem; color:var(--text-muted);">Level: Intermediate</span>
+        <div style="display:flex; gap:0.5rem;">
+          <button id="copy-skillmd-btn" class="btn btn-secondary">
+            <i data-lucide="copy"></i> SKILL.md コピー
+          </button>
+          <button id="delete-skill-btn" class="btn btn-secondary" style="border-color:rgba(239, 68, 68, 0.4); color:#ef4444;">
+            <i data-lucide="trash-2"></i> 削除
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

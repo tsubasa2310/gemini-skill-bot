@@ -1,0 +1,125 @@
+[
+  {
+    "id": "cli-1786336129",
+    "name": "Fast Docker Build Techniques: Dockerマルチステージビルドによるイメージ縮小とキャッシ",
+    "category": "General",
+    "tags": [
+      "Docker"
+    ],
+    "description": "Fast Docker Build Techniques: Dockerマルチステージビルドによるイメージ縮小とキャッシュ最適化",
+    "level": "Intermediate",
+    "author": "CLI Bot",
+    "createdAt": "2026-08-10",
+    "codeSnippet": "Fast Docker Build Techniques: Dockerマルチステージビルドによるイメージ縮小とキャッシュ最適化",
+    "instructions": "CLI経由で登録されたスキル"
+  },
+  {
+    "id": "img-1786339162",
+    "name": "Visual Skill (HN0qI6HWIAAxNHt.jpeg)",
+    "category": "AI / LLM",
+    "tags": [
+      "Image-Collect"
+    ],
+    "description": "Discordチャンネルで投稿された画像「HN0qI6HWIAAxNHt.jpeg」から全自動登録されたビジュアル/アセットスキル。",
+    "level": "Intermediate",
+    "author": ".2basa",
+    "createdAt": "2026-08-10",
+    "imageUrl": "https://cdn.discordapp.com/attachments/1536238803684171839/1536242526950920287/HN0qI6HWIAAxNHt.jpeg?ex=6a7ab0d8&is=6a795f58&hm=5b64eaeffe35bd2cb4dd1d5e1472379f2c57b746c291e692b058ad25f0aa805d&",
+    "codeSnippet": "![HN0qI6HWIAAxNHt.jpeg](https://cdn.discordapp.com/attachments/1536238803684171839/1536242526950920287/HN0qI6HWIAAxNHt.jpeg?ex=6a7ab0d8&is=6a795f58&hm=5b64eaeffe35bd2cb4dd1d5e1472379f2c57b746c291e692b058ad25f0aa805d&)\n\n/* 添付画像: HN0qI6HWIAAxNHt.jpeg */",
+    "instructions": "投稿画像: https://cdn.discordapp.com/attachments/1536238803684171839/1536242526950920287/HN0qI6HWIAAxNHt.jpeg?ex=6a7ab0d8&is=6a795f58&hm=5b64eaeffe35bd2cb4dd1d5e1472379f2c57b746c291e692b058ad25f0aa805d&\n1. デザイン/構成図/プロンプト画像を参照します。\n2. 画像のアセットまたは設計に基づき実装を実行します。"
+  },
+  {
+    "id": "discord-1786339164",
+    "name": "Extracted Skill",
+    "category": "General",
+    "tags": [
+      "Auto-Collected"
+    ],
+    "description": "自動収集されたスキルノード",
+    "level": "Intermediate",
+    "author": ".2basa",
+    "createdAt": "2026-08-10",
+    "imageUrl": "https://cdn.discordapp.com/attachments/1536238803684171839/1536242526950920287/HN0qI6HWIAAxNHt.jpeg?ex=6a7ab0d8&is=6a795f58&hm=5b64eaeffe35bd2cb4dd1d5e1472379f2c57b746c291e692b058ad25f0aa805d&",
+    "codeSnippet": "",
+    "instructions": "標準インストラクション"
+  },
+  {
+    "id": "gemini-1786339172",
+    "name": "Gemini マルチモーダル視覚解析スキル「れいかん」",
+    "category": "AI / LLM",
+    "tags": [
+      "Gemini",
+      "Multimodal",
+      "Vision",
+      "OCR",
+      "Image Recognition"
+    ],
+    "description": "画像内のテキスト、オブジェクト、コンテキストを緻密に解析し、構造化データやコードへ即座に変換するGeminiの視覚認識・理解能力です。人間や従来のAIでは認識が難しい画像・UI・図解の全容を明確に「見える」化します。",
+    "level": "Intermediate",
+    "author": ".2basa (via Gemini 3.6 Flash)",
+    "createdAt": "2026-08-10",
+    "imageUrl": "https://cdn.discordapp.com/attachments/1536238803684171839/1536242526950920287/HN0qI6HWIAAxNHt.jpeg?ex=6a7ab0d8&is=6a795f58&hm=5b64eaeffe35bd2cb4dd1d5e1472379f2c57b746c291e692b058ad25f0aa805d&",
+    "codeSnippet": "// Gemini Multimodal Vision Request Example\nconst response = await ai.models.generateContent({\n  model: 'gemini-1.5-flash',\n  contents: [\n    {\n      inlineData: {\n        mimeType: 'image/jpeg',\n        data: imageBase64\n      }\n    },\n    { text: '画像内のあらゆる情報（文字、デザイン、文脈）を正確に読み取り解析してください。' }\n  ]\n});",
+    "instructions": "1. 解析対象の画像（UI設計図、手書きメモ、エラー画面、ゲーム画面など）をプロンプトと共にGeminiにアップロードします。\n2. 読み取りたい要素（OCRテキスト、デザイン構造、状況の推論など）の指示を与えます。\n3. 高精度な認識結果をもとに、JSONやMarkdownなどの指定形式で出力・抽出を行います。"
+  },
+  {
+    "id": "img-1786339422",
+    "name": "Visual Skill (HN0qI6HWIAAxNHt.jpeg)",
+    "category": "AI / LLM",
+    "tags": [
+      "Image-Collect"
+    ],
+    "description": "Discordチャンネルで投稿された画像「HN0qI6HWIAAxNHt.jpeg」から全自動登録されたビジュアル/アセットスキル。",
+    "level": "Intermediate",
+    "author": ".2basa",
+    "createdAt": "2026-08-10",
+    "imageUrl": "https://cdn.discordapp.com/attachments/1536238803684171839/1536243624814182471/HN0qI6HWIAAxNHt.jpeg?ex=6a7ab1de&is=6a79605e&hm=aaa91f8b8e556af0f77b21d2bc4ec6e0a7f145365757fc965bda82f9bc4ca17c&",
+    "codeSnippet": "![HN0qI6HWIAAxNHt.jpeg](https://cdn.discordapp.com/attachments/1536238803684171839/1536243624814182471/HN0qI6HWIAAxNHt.jpeg?ex=6a7ab1de&is=6a79605e&hm=aaa91f8b8e556af0f77b21d2bc4ec6e0a7f145365757fc965bda82f9bc4ca17c&)\n\n/* 添付画像: HN0qI6HWIAAxNHt.jpeg */",
+    "instructions": "投稿画像: https://cdn.discordapp.com/attachments/1536238803684171839/1536243624814182471/HN0qI6HWIAAxNHt.jpeg?ex=6a7ab1de&is=6a79605e&hm=aaa91f8b8e556af0f77b21d2bc4ec6e0a7f145365757fc965bda82f9bc4ca17c&\n1. デザイン/構成図/プロンプト画像を参照します。\n2. 画像のアセットまたは設計に基づき実装を実行します。"
+  },
+  {
+    "id": "discord-1786339424",
+    "name": "Extracted Skill",
+    "category": "General",
+    "tags": [
+      "Auto-Collected"
+    ],
+    "description": "自動収集されたスキルノード",
+    "level": "Intermediate",
+    "author": ".2basa",
+    "createdAt": "2026-08-10",
+    "imageUrl": "https://cdn.discordapp.com/attachments/1536238803684171839/1536243624814182471/HN0qI6HWIAAxNHt.jpeg?ex=6a7ab1de&is=6a79605e&hm=aaa91f8b8e556af0f77b21d2bc4ec6e0a7f145365757fc965bda82f9bc4ca17c&",
+    "codeSnippet": "",
+    "instructions": "標準インストラクション"
+  },
+  {
+    "id": "img-1786339585",
+    "name": "Visual Skill (HN0qI6HWIAAxNHt.jpeg)",
+    "category": "AI / LLM",
+    "tags": [
+      "Image-Collect"
+    ],
+    "description": "Discordチャンネルで投稿された画像「HN0qI6HWIAAxNHt.jpeg」から全自動登録されたビジュアル/アセットスキル。",
+    "level": "Intermediate",
+    "author": ".2basa",
+    "createdAt": "2026-08-10",
+    "imageUrl": "https://cdn.discordapp.com/attachments/1536238803684171839/1536244310675300376/HN0qI6HWIAAxNHt.jpeg?ex=6a7ab281&is=6a796101&hm=49441b426d540f9e8a5fac3758e3142f3102bd78715e645fa8b4583ea45339c5&",
+    "codeSnippet": "![HN0qI6HWIAAxNHt.jpeg](https://cdn.discordapp.com/attachments/1536238803684171839/1536244310675300376/HN0qI6HWIAAxNHt.jpeg?ex=6a7ab281&is=6a796101&hm=49441b426d540f9e8a5fac3758e3142f3102bd78715e645fa8b4583ea45339c5&)\n\n/* 添付画像: HN0qI6HWIAAxNHt.jpeg */",
+    "instructions": "投稿画像: https://cdn.discordapp.com/attachments/1536238803684171839/1536244310675300376/HN0qI6HWIAAxNHt.jpeg?ex=6a7ab281&is=6a796101&hm=49441b426d540f9e8a5fac3758e3142f3102bd78715e645fa8b4583ea45339c5&\n1. デザイン/構成図/プロンプト画像を参照します。\n2. 画像のアセットまたは設計に基づき実装を実行します。"
+  },
+  {
+    "id": "discord-1786339587",
+    "name": "Extracted Skill",
+    "category": "General",
+    "tags": [
+      "Auto-Collected"
+    ],
+    "description": "自動収集されたスキルノード",
+    "level": "Intermediate",
+    "author": ".2basa",
+    "createdAt": "2026-08-10",
+    "imageUrl": "https://cdn.discordapp.com/attachments/1536238803684171839/1536244310675300376/HN0qI6HWIAAxNHt.jpeg?ex=6a7ab281&is=6a796101&hm=49441b426d540f9e8a5fac3758e3142f3102bd78715e645fa8b4583ea45339c5&",
+    "codeSnippet": "",
+    "instructions": "標準インストラクション"
+  }
+]
